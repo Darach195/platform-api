@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=production
+      - APP_DEBUG=false
+      - DB_HOST=db
+      - DB_PORT=3306
+      - REDIS_HOST=redis
+    depends_on:
+      - db
+      - redis
+    networks:
+      - platform
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: platform
+      MYSQL_USER: platform
+      MYSQL_PASSWORD: platform
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - platform
+
+  redis:
+    image: redis:7-alpine
+    networks:
+      - platform
+
+  reverb:
+    build:
+      context: .
+      dockerfile: Dockerfile.reverb
+    ports:
+      - "8080:8080"
+    depends_on:
+      - redis
+    networks:
+      - platform
+
+networks:
+  platform:
+    driver: bridge
+
+volumes:
+  mysql_data:

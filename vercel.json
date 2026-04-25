@@ -1,0 +1,6 @@
+{
+  "framework": "laravel",
+  "buildCommand": "composer install --optimize-autoloader",
+  "outputDirectory": "public",
+  "phpVersion": "8.3"
+}
